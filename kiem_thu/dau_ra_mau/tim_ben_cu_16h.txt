@@ -1,0 +1,6 @@
+ 1 | H007   | Đặng Văn Tám             | Kẹt, tạm an toàn | điểm  5 |   6.0 giờ | kẹt, quá 1,5 giờ chưa hỏi lại · người già · ven sông | 
+ 2 | H001   | Nguyễn Văn Hùng          | Chưa có tin  | điểm  7 |  10.0 giờ | trẻ nhỏ · người già · vùng trũng | 
+ 3 | H022   | Tôn Văn Đức              | Chưa có tin  | điểm  5 |  10.0 giờ | liệt/bệnh nặng · ven sông | 
+ 4 | H015   | Phan Văn Năm             | Chưa có tin  | điểm  4 |  10.0 giờ | người già · ven sông | 
+ 5 | H026   | Thái Văn Hải             | Chưa có tin  | điểm  4 |  10.0 giờ | người già · vùng trũng | 
+ 6 | H020   | Kiều Văn Phát            | An toàn      | điểm  7 |   6.2 giờ | trẻ nhỏ · người già · vùng trũng · báo an toàn đã lâu, cần hỏi lại | 

@@ -1,0 +1,2 @@
+# Không Bỏ Sót chỉ dùng thư viện chuẩn của Python 3.8 trở lên, nên không cần cài thêm gói nào.
+# Tệp này để trống có chủ ý: lệnh "pip install -r requirements.txt" vẫn chạy được mà không cài gì.

@@ -1,0 +1,40 @@
+H001 | Nguyễn Văn Hùng | 0120000101 |  | Số 12 đường Ven Sông (Vĩnh Ngọc cũ) | Tổ Bến Cũ | 4 | 2 | 1 | 0 | 0 | 0 | vùng trũng | 3 | Phường Tây Nha Trang
+H002 | Trần Thị Mai | 0120000102 |  | Nhà cuối hẻm 5 (Vạn Thạnh cũ) | Tổ 5 | 4 | 0 | 0 | 1 | 0 | 0 | ven sông | 2 | Phường Nha Trang
+H003 | Lê Văn Phúc | 0120000103 | 0120000104 | Cạnh nhà văn hóa (Vĩnh Phương cũ) | Tổ Đồng Cát | 3 | 1 | 0 | 0 | 1 | 0 | vùng trũng | 2 | Phường Bắc Nha Trang
+H004 | Phạm Thị Lan | 0120000144 |  | Số 3 xóm Giữa (Vĩnh Phương cũ) | Tổ Đồng Cát | 2 | 0 | 0 | 0 | 0 | 0 | vùng trũng | 2 | Phường Bắc Nha Trang
+H005 | Hoàng Văn Sơn | 0120000105 |  | Xóm Bãi Ngoài (Vĩnh Thạnh cũ) | Tổ Bãi Dài | 12 | 3 | 4 | 0 | 0 | 0 | ven sông | 3 | Phường Tây Nha Trang
+H006 | Võ Thị Hoa | 0120000106 |  | Số 8 hẻm 2 (Phước Hòa cũ) | Tổ 3 | 3 | 1 | 0 | 0 | 1 | 0 | vùng trũng | 2 | Phường Nha Trang
+H007 | Đặng Văn Tám | 0120000107 |  | Gần bến đò (Vĩnh Ngọc cũ) | Tổ Bến Cũ | 2 | 2 | 0 | 0 | 0 | 0 | ven sông | 3 | Phường Tây Nha Trang
+H008 | Bùi Thị Ngọc | 0120000108 |  | Đầu cầu tràn (Vĩnh Trung cũ) | Tổ 2 | 2 | 0 | 1 | 0 | 0 | 0 | ven sông | 3 | Phường Tây Nha Trang
+H009 | Đỗ Văn Minh | 0120000109 |  | Số 21 hẻm 4 (Phước Hòa cũ) | Tổ 3 | 5 | 0 | 2 | 0 | 0 | 0 | vùng trũng | 2 | Phường Nha Trang
+H010 | Ngô Thị Tư | 0120000110 | 0129888001 | Chân đồi Gò Sạn (Phước Đồng cũ) | Tổ Gò Sạn | 1 | 1 | 0 | 0 | 0 | 1 | chân đồi (sạt lở) | 3 | Phường Nam Nha Trang
+H011 | Dương Văn Lực | 0120000111 |  | Số 7 hẻm 9 (Vĩnh Phước cũ) | Tổ 7 | 4 | 0 | 1 | 0 | 0 | 0 | vùng trũng | 1 | Phường Bắc Nha Trang
+H012 | Lý Văn Bình | 0120000112 |  | Sau chợ cũ (Vĩnh Trường cũ) | Tổ 9 | 6 | 0 | 0 | 0 | 1 | 0 | vùng trũng | 3 | Phường Nam Nha Trang
+H013 | Trịnh Thị Thu | 0120000113 |  | Số 4 xóm Đồng (Vĩnh Phương cũ) | Tổ Đồng Cát | 2 | 0 | 0 | 1 | 0 | 0 | ven sông | 2 | Phường Bắc Nha Trang
+H014 | Mai Thị Hạnh | 0120000114 |  | Số 15 hẻm 1 (Vĩnh Phước cũ) | Tổ 7 | 3 | 0 | 2 | 0 | 0 | 0 | vùng trũng | 1 | Phường Bắc Nha Trang
+H015 | Phan Văn Năm | 0120000115 |  | Xóm Trên (Vĩnh Ngọc cũ) | Tổ Bến Cũ | 2 | 2 | 0 | 0 | 0 | 0 | ven sông | 2 | Phường Tây Nha Trang
+H016 | Hồ Văn Tài | 0120000116 |  | Gần đập tràn (Vĩnh Thạnh cũ) | Tổ Bãi Dài | 5 | 1 | 1 | 0 | 0 | 0 | gần đập tràn | 2 | Phường Tây Nha Trang
+H017 | Châu Thị Bé | 0120000117 |  | Lưng đồi (Phước Đồng cũ) | Tổ Gò Sạn | 1 | 1 | 0 | 0 | 0 | 1 | chân đồi (sạt lở) | 2 | Phường Nam Nha Trang
+H018 | Tạ Văn Quang | 0120000118 |  | Số 30 hẻm 6 (Phước Hòa cũ) | Tổ 3 | 4 | 0 | 0 | 0 | 0 | 0 | vùng trũng | 1 | Phường Nha Trang
+H019 | Lâm Thị Tư | 0120000119 |  | Số 2 hẻm 3 (Vĩnh Phước cũ) | Tổ 7 | 2 | 1 | 0 | 0 | 1 | 0 | vùng trũng | 2 | Phường Bắc Nha Trang
+H020 | Kiều Văn Phát | 0120000120 |  | Số 40 đường Ven Sông (Vĩnh Ngọc cũ) | Tổ Bến Cũ | 6 | 2 | 2 | 0 | 0 | 0 | vùng trũng | 3 | Phường Tây Nha Trang
+H021 | La Thị Xuân | 0120000121 |  | Xóm Bờ Kè (Vĩnh Phương cũ) | Tổ Đồng Cát | 3 | 0 | 1 | 1 | 0 | 0 | ven sông | 2 | Phường Bắc Nha Trang
+H022 | Tôn Văn Đức | 0120000122 |  | Cạnh trường mầm non (Vĩnh Ngọc cũ) | Tổ Bến Cũ | 3 | 0 | 0 | 0 | 1 | 0 | ven sông | 3 | Phường Tây Nha Trang
+H023 | Âu Văn Sáu | 0120000123 |  | Xóm Dưới (Phước Đồng cũ) | Tổ Gò Sạn | 4 | 1 | 0 | 0 | 0 | 0 | chân đồi (sạt lở) | 2 | Phường Nam Nha Trang
+H024 | Văn Thị Liên | 0120000124 |  | Số 11 hẻm 8 (Vĩnh Trường cũ) | Tổ 9 | 2 | 1 | 0 | 0 | 1 | 0 | vùng trũng | 2 | Phường Nam Nha Trang
+H025 | Quách Văn An | 0120000125 |  | Sát kênh xả lũ (Vĩnh Thạnh cũ) | Tổ Bãi Dài | 4 | 0 | 1 | 0 | 0 | 0 | gần đập tràn | 3 | Phường Tây Nha Trang
+H026 | Thái Văn Hải | 0120000126 |  | Số 5 đường Ven Sông (Vĩnh Ngọc cũ) | Tổ Bến Cũ | 3 | 1 | 0 | 0 | 0 | 0 | vùng trũng | 2 | Phường Tây Nha Trang
+H027 | Ninh Thị Duyên | 0120000127 |  | Xóm Bãi Trong (Vĩnh Thạnh cũ) | Tổ Bãi Dài | 5 | 0 | 2 | 0 | 0 | 0 | ven sông | 1 | Phường Tây Nha Trang
+H028 | Đinh Thị Thảo | 0120000128 |  | Số 9 hẻm 2 (Phước Hòa cũ) | Tổ 3 | 2 | 0 | 1 | 0 | 0 | 0 | vùng trũng | 3 | Phường Nha Trang
+H029 | Khúc Văn Lộc | 0120000129 | 0129888007 | Số 1 hẻm 10 (Vĩnh Trường cũ) | Tổ 9 | 1 | 1 | 0 | 0 | 1 | 1 | vùng trũng | 2 | Phường Nam Nha Trang
+H030 | Mạc Văn Tuấn | 0120000130 |  | Đầu xóm Cồn (Vĩnh Trung cũ) | Tổ 2 | 5 | 0 | 0 | 0 | 0 | 0 | ven sông | 3 | Phường Tây Nha Trang
+H031 | Giang Thị Yến | 0120000131 |  | Số 6 hẻm 3 (Vĩnh Phước cũ) | Tổ 7 | 3 | 0 | 2 | 1 | 0 | 0 | vùng trũng | 1 | Phường Bắc Nha Trang
+H032 | Ôn Văn Hòa | 0120000132 |  | Gần trạm bơm (Vĩnh Phương cũ) | Tổ Đồng Cát | 6 | 0 | 0 | 0 | 0 | 0 | ven sông | 2 | Phường Bắc Nha Trang
+H033 | Từ Văn Thành | 0120000133 |  | Đỉnh dốc Gò Sạn (Phước Đồng cũ) | Tổ Gò Sạn | 2 | 2 | 0 | 0 | 0 | 0 | chân đồi (sạt lở) | 3 | Phường Nam Nha Trang
+H034 | Hà Thị Nga | 0120000134 |  | Số 19 hẻm 5 (Vạn Thạnh cũ) | Tổ 5 | 3 | 0 | 1 | 0 | 0 | 0 | vùng trũng | 1 | Phường Nha Trang
+H035 | Lò Văn Thắng | 0120000135 |  | Ven suối (Vĩnh Thái cũ) | Tổ Phú Lâm | 4 | 0 | 0 | 0 | 1 | 0 | chân đồi (sạt lở) | 3 | Phường Nam Nha Trang
+H036 | Vi Thị Hằng | 0120000136 |  | Số 3 hẻm 4 (Tân Tiến cũ) | Tổ 4 | 3 | 0 | 0 | 0 | 1 | 0 | vùng trũng | 2 | Phường Nha Trang
+H037 | Cao Văn Bảy | 0120000137 |  | Chòi canh bãi (Vĩnh Thạnh cũ) | Tổ Bãi Dài | 1 | 1 | 0 | 0 | 0 | 1 | ven sông | 3 | Phường Tây Nha Trang
+H038 | Lục Thị Gấm | 0120000138 |  | Cuối dốc (Phước Đồng cũ) | Tổ Gò Sạn | 2 | 1 | 0 | 0 | 1 | 0 | chân đồi (sạt lở) | 3 | Phường Nam Nha Trang
+H039 | Nông Văn Toàn | 0120000139 |  | Số 25 hẻm 7 (Vĩnh Trường cũ) | Tổ 9 | 4 | 0 | 1 | 0 | 0 | 0 | vùng trũng | 1 | Phường Nam Nha Trang
+H040 | Viên Thị Hồng | 0120000140 |  | Xóm Bờ Kè (Vĩnh Phương cũ) | Tổ Đồng Cát | 3 | 0 | 1 | 1 | 0 | 0 | ven sông | 2 | Phường Bắc Nha Trang

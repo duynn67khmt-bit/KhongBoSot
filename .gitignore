@@ -1,0 +1,12 @@
+# Cơ sở dữ liệu thật chứa thông tin cá nhân của các hộ: không bao giờ đưa lên GitHub.
+du_lieu/
+*.db
+*.db-journal
+
+# Tệp Python tự sinh
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/

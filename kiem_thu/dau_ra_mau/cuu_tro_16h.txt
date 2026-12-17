@@ -1,0 +1,41 @@
+ 1 | H007   | Kẹt, tạm an toàn  | kẹt 1 | chờ  5.0 giờ | 1 lần, gần nhất 11:00 14/12
+ 2 | H029   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+ 3 | H010   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+ 4 | H037   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+ 5 | H017   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+ 6 | H020   | An toàn           | kẹt 0 | chờ 10.0 giờ | 0 lần
+ 7 | H038   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+ 8 | H003   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+ 9 | H006   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+10 | H016   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+11 | H019   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+12 | H021   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+13 | H024   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+14 | H040   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+15 | H008   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+16 | H012   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+17 | H022   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+18 | H025   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+19 | H028   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+20 | H031   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+21 | H033   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+22 | H035   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+23 | H002   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+24 | H009   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+25 | H013   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+26 | H015   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+27 | H023   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+28 | H026   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+29 | H036   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+30 | H011   | Cần cứu           | kẹt 0 | chờ 10.0 giờ | 0 lần
+31 | H014   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+32 | H027   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+33 | H030   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+34 | H034   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+35 | H039   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+36 | H004   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+37 | H032   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+38 | N0003  | Cần cứu           | kẹt 0 | chờ 10.0 giờ | 0 lần
+39 | H018   | Chưa có tin       | kẹt 0 | chờ 10.0 giờ | 0 lần
+40 | H001   | Chưa có tin       | kẹt 0 | chờ  4.5 giờ | 1 lần, gần nhất 11:30 14/12
+Cứu trợ: 2/40 hộ đã nhận đồ trong đợt lũ này. Hộ kẹt chưa nhận: không có

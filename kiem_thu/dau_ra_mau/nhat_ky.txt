@@ -1,0 +1,7 @@
+2026-12-14 09:00:00 | H005   | Chưa có tin → Cần cứu | tin #1
+2026-12-14 09:40:00 | H011   | Chưa có tin → Cần cứu | tin #4
+2026-12-14 09:50:00 | H020   | Chưa có tin → An toàn | tin #5
+2026-12-14 09:59:00 | H007   | Chưa có tin → Kẹt, tạm an toàn | tin #7
+2026-12-14 09:30:00 | N0003  | Chưa có tin → Cần cứu | tin #3
+2026-12-14 09:45:00 | H005   | Cần cứu → Đã giao đội | giao Đội Tây Nha Trang 1
+2026-12-14 15:00:00 | H005   | Đã giao đội → Đã cứu | Đội Tây Nha Trang 1 báo đã đưa ra điểm sơ tán

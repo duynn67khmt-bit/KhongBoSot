@@ -1,0 +1,40 @@
+ 1 | N0003  | (ngoài danh sách)        | Cần cứu      | điểm  2 |   0.5 giờ | tin báo NGUY CẤP · chưa rõ vùng | 
+ 2 | H011   | Dương Văn Lực            | Cần cứu      | điểm  3 |   0.3 giờ | trẻ nhỏ · vùng trũng | 
+ 3 | H029   | Khúc Văn Lộc             | Chưa có tin  | điểm  9 |   4.0 giờ | liệt/bệnh nặng · người già ở một mình · vùng trũng | 
+ 4 | H010   | Ngô Thị Tư               | Chưa có tin  | điểm  8 |   4.0 giờ | người già ở một mình · chân đồi (sạt lở) | 
+ 5 | H037   | Cao Văn Bảy              | Chưa có tin  | điểm  8 |   4.0 giờ | người già ở một mình · ven sông | 
+ 6 | H001   | Nguyễn Văn Hùng          | Chưa có tin  | điểm  7 |   4.0 giờ | trẻ nhỏ · người già · vùng trũng | 
+ 7 | H017   | Châu Thị Bé              | Chưa có tin  | điểm  7 |   4.0 giờ | người già ở một mình · chân đồi (sạt lở) | 
+ 8 | H038   | Lục Thị Gấm              | Chưa có tin  | điểm  7 |   4.0 giờ | liệt/bệnh nặng · người già · chân đồi (sạt lở) | 
+ 9 | H003   | Lê Văn Phúc              | Chưa có tin  | điểm  6 |   4.0 giờ | liệt/bệnh nặng · người già · vùng trũng | 
+10 | H006   | Võ Thị Hoa               | Chưa có tin  | điểm  6 |   4.0 giờ | liệt/bệnh nặng · người già · vùng trũng | 
+11 | H016   | Hồ Văn Tài               | Chưa có tin  | điểm  6 |   4.0 giờ | trẻ nhỏ · người già · gần đập tràn | 
+12 | H019   | Lâm Thị Tư               | Chưa có tin  | điểm  6 |   4.0 giờ | liệt/bệnh nặng · người già · vùng trũng | 
+13 | H021   | La Thị Xuân              | Chưa có tin  | điểm  6 |   4.0 giờ | bà bầu · trẻ nhỏ · ven sông | 
+14 | H024   | Văn Thị Liên             | Chưa có tin  | điểm  6 |   4.0 giờ | liệt/bệnh nặng · người già · vùng trũng | 
+15 | H040   | Viên Thị Hồng            | Chưa có tin  | điểm  6 |   4.0 giờ | bà bầu · trẻ nhỏ · ven sông | 
+16 | H008   | Bùi Thị Ngọc             | Chưa có tin  | điểm  5 |   4.0 giờ | trẻ nhỏ · ven sông | 
+17 | H012   | Lý Văn Bình              | Chưa có tin  | điểm  5 |   4.0 giờ | liệt/bệnh nặng · vùng trũng | 
+18 | H022   | Tôn Văn Đức              | Chưa có tin  | điểm  5 |   4.0 giờ | liệt/bệnh nặng · ven sông | 
+19 | H025   | Quách Văn An             | Chưa có tin  | điểm  5 |   4.0 giờ | trẻ nhỏ · gần đập tràn | 
+20 | H028   | Đinh Thị Thảo            | Chưa có tin  | điểm  5 |   4.0 giờ | trẻ nhỏ · vùng trũng | 
+21 | H031   | Giang Thị Yến            | Chưa có tin  | điểm  5 |   4.0 giờ | bà bầu · trẻ nhỏ · vùng trũng | 
+22 | H033   | Từ Văn Thành             | Chưa có tin  | điểm  5 |   4.0 giờ | người già · chân đồi (sạt lở) | 
+23 | H035   | Lò Văn Thắng             | Chưa có tin  | điểm  5 |   4.0 giờ | liệt/bệnh nặng · chân đồi (sạt lở) | 
+24 | H002   | Trần Thị Mai             | Chưa có tin  | điểm  4 |   4.0 giờ | bà bầu · ven sông | 
+25 | H009   | Đỗ Văn Minh              | Chưa có tin  | điểm  4 |   4.0 giờ | trẻ nhỏ · vùng trũng | 
+26 | H013   | Trịnh Thị Thu            | Chưa có tin  | điểm  4 |   4.0 giờ | bà bầu · ven sông | 
+27 | H015   | Phan Văn Năm             | Chưa có tin  | điểm  4 |   4.0 giờ | người già · ven sông | 
+28 | H023   | Âu Văn Sáu               | Chưa có tin  | điểm  4 |   4.0 giờ | người già · chân đồi (sạt lở) | 
+29 | H026   | Thái Văn Hải             | Chưa có tin  | điểm  4 |   4.0 giờ | người già · vùng trũng | 
+30 | H036   | Vi Thị Hằng              | Chưa có tin  | điểm  4 |   4.0 giờ | liệt/bệnh nặng · vùng trũng | 
+31 | H014   | Mai Thị Hạnh             | Chưa có tin  | điểm  3 |   4.0 giờ | trẻ nhỏ · vùng trũng | 
+32 | H027   | Ninh Thị Duyên           | Chưa có tin  | điểm  3 |   4.0 giờ | trẻ nhỏ · ven sông | 
+33 | H030   | Mạc Văn Tuấn             | Chưa có tin  | điểm  3 |   4.0 giờ | ven sông | 
+34 | H034   | Hà Thị Nga               | Chưa có tin  | điểm  3 |   4.0 giờ | trẻ nhỏ · vùng trũng | 
+35 | H039   | Nông Văn Toàn            | Chưa có tin  | điểm  3 |   4.0 giờ | trẻ nhỏ · vùng trũng | 
+36 | H004   | Phạm Thị Lan             | Chưa có tin  | điểm  2 |   4.0 giờ | vùng trũng | 
+37 | H032   | Ôn Văn Hòa               | Chưa có tin  | điểm  2 |   4.0 giờ | ven sông | 
+38 | H018   | Tạ Văn Quang             | Chưa có tin  | điểm  1 |   4.0 giờ | vùng trũng | 
+39 | H007   | Đặng Văn Tám             | Kẹt, tạm an toàn | điểm  5 |   0.0 giờ | kẹt, hỏi lại trước 11:29 · người già · ven sông | 
+40 | H005   | Hoàng Văn Sơn            | Đã giao đội  | điểm  7 |   0.3 giờ | tin báo NGUY CẤP · đã giao đội, hỏi lại trước 11:15 · trẻ nhỏ · người già · ven sông | Đội Tây Nha Trang 1

@@ -1,0 +1,6 @@
+1. Đội Tây Nha Trang 1 · cùng khu vực · giữ 0 hộ | phụ trách: Phường Tây Nha Trang | khớp 1 hộ
+2. Đội Tây Nha Trang 2 · cùng khu vực · giữ 0 hộ | phụ trách: Phường Tây Nha Trang | khớp 1 hộ
+3. Đội cơ động · cùng khu vực · giữ 0 hộ | phụ trách: Phường Tây Nha Trang; Phường Bắc Nha Trang; Phường Nam Nha Trang; Phường Nha Trang | khớp 1 hộ
+4. Đội Bắc Nha Trang · giữ 0 hộ | phụ trách: Phường Bắc Nha Trang | khớp 0 hộ
+5. Đội Nam Nha Trang · giữ 0 hộ | phụ trách: Phường Nam Nha Trang | khớp 0 hộ
+6. Đội Nha Trang · giữ 0 hộ | phụ trách: Phường Nha Trang | khớp 0 hộ

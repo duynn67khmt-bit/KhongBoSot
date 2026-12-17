@@ -1,0 +1,35 @@
+# Exclude real household databases and sensitive operational data
+du_lieu/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Exclude VCS, CI/CD metadata, and archives
+.git/
+.github/
+.gitignore
+*.zip
+*.tar
+*.tar.gz
+
+# Exclude Python cache, bytecode, and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Exclude OS, IDE, env, and Windows-only launcher artifacts
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.bat

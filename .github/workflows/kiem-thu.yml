@@ -1,0 +1,179 @@
+# Kiểm thử tự động (CI) & Audit bảo mật – chạy trên Windows, Linux và macOS mỗi lần đẩy mã.
+# Xem kết quả ở tab "Actions". Muốn chạy lại bằng tay: Actions → Kiểm thử → Run workflow.
+name: Kiểm thử
+
+on:
+  push:
+    branches: ['**']        # chỉ nhánh; đẩy thẻ phiên bản (v1.1.0...) thì phat-hanh.yml gọi lại tệp này
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kiem-thu-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+env:
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8   # nhật ký in chuẩn tiếng Việt trên Windows của GitHub
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  kiem-thu:
+    name: Kiểm thử · ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        include:            # Python cũ chỉ thử trên Windows (máy văn phòng hay cài bản cũ)
+          - os: windows-latest
+            python: '3.8'
+          - os: windows-latest
+            python: '3.9'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Bài kiểm thử, kiểm tra đầu ra, đo tốc độ (đúng lệnh giám khảo chạy trên máy)
+        run: python kiem_tra.py test dau_ra bench
+
+  giao-dien-that:
+    name: Giao diện thật · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:            # đủ cả 3 hệ điều hành: Windows, Linux (Xvfb), macOS
+          - os: windows-latest
+            chuan_bi: python -c "import tkinter; print('Tk:', tkinter.TkVersion)"
+            chay: python kiem_tra.py giao_dien
+          - os: ubuntu-latest
+            chuan_bi: sudo apt-get update -q && sudo apt-get install -y -q xvfb python3-tk fonts-dejavu-core
+            chay: xvfb-run -a -s "-screen 0 1366x768x24" python kiem_tra.py giao_dien
+          - os: macos-latest
+            chuan_bi: python -c "import tkinter; print('Tk:', tkinter.TkVersion)"
+            chay: python kiem_tra.py giao_dien
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Chuẩn bị môi trường đồ họa
+        run: ${{ matrix.chuan_bi }}
+      - name: Mở cửa sổ thật, bấm thử mọi chức năng rồi tự đóng
+        run: ${{ matrix.chay }}
+
+  audit-bao-mat:
+    name: Quét quy tắc & Audit bảo mật
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Quét quy tắc lập trình AST (0 vi phạm)
+        run: python kiem_tra.py quy_tac
+
+      - name: Đo tỉ lệ tách tin trên bộ mẫu có nhãn
+        run: python -m kiem_thu.do_ti_le_dung
+
+      - name: Kiểm tra không rò rỉ dữ liệu thật hoặc tệp nhạy cảm trong Git
+        run: |
+          set -euo pipefail
+          LEAKED="$(git ls-files | grep -E '(^du_lieu/|\.db$|\.db-wal$|\.db-shm$|\.sqlite3?$|\.env(\.|$))' || true)"
+          if [ -n "$LEAKED" ]; then
+            echo "::error::Phát hiện tệp dữ liệu nhạy cảm đang được theo dõi trong Git:"
+            echo "$LEAKED"
+            exit 1
+          fi
+          echo "OK: Không có tệp cơ sở dữ liệu thật hay .env trong kho mã nguồn."
+
+      - name: Kiểm tra cam kết 0 thư viện ngoài, hồ sơ pháp lý và cấu hình TOML
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys, tomllib
+
+          # 1. requirements.txt phải trống (chỉ cho phép dòng trống hoặc chú thích #)
+          req = Path("requirements.txt")
+          if not req.is_file():
+              sys.exit("Thiếu tệp requirements.txt")
+          deps = [
+              line.strip()
+              for line in req.read_text(encoding="utf-8").splitlines()
+              if line.strip() and not line.strip().startswith("#")
+          ]
+          if deps:
+              sys.exit(f"Vi phạm cam kết zero-dependency trong requirements.txt: {deps}")
+
+          # 2. Kiểm tra tệp hồ sơ dự thi bắt buộc
+          required_files = [
+              "README.md", "README.en.md", "LICENSE", "SECURITY.md",
+              "Dockerfile", ".dockerignore", "pyproject.toml",
+          ]
+          missing = [f for f in required_files if not Path(f).is_file()]
+          if missing:
+              sys.exit(f"Thiếu tệp dự thi bắt buộc: {missing}")
+
+          # 3. Kiểm tra cú pháp pyproject.toml
+          data = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+          version = data.get("project", {}).get("version")
+          if not version:
+              sys.exit("Thiếu [project].version trong pyproject.toml")
+          print(f"OK: pyproject.toml hợp lệ (version={version}), 0 thư viện ngoài, đủ hồ sơ dự thi.")
+
+          # 4. Cảnh báo nếu còn [TODO chưa điền trong tài liệu
+          for doc in ("README.md", "README.en.md", "SECURITY.md", "NOTICE"):
+              p = Path(doc)
+              if p.is_file() and "[TODO" in p.read_text(encoding="utf-8"):
+                  print(f"::warning file={doc}::Vẫn còn mục [TODO cần điền trước khi nộp dự thi.")
+          PY
+
+  docker-test:
+    name: Kiểm thử Docker (offline & non-root)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build Docker stage test (headless Xvfb)
+        run: docker build --target test -t khongbosot:ci-test .
+
+      - name: Chạy trọn bộ kiem_tra.py trong container cô lập mạng 100%
+        run: |
+          docker run --rm \
+            --network none \
+            --security-opt no-new-privileges:true \
+            --cap-drop ALL \
+            khongbosot:ci-test
+
+      - name: Build & Audit Docker stage runtime (non-root, không lộ .db)
+        run: |
+          set -euo pipefail
+          docker build --target runtime -t khongbosot:ci-runtime .
+          RUN_USER="$(docker inspect --format='{{.Config.User}}' khongbosot:ci-runtime)"
+          if [ "$RUN_USER" != "appuser" ]; then
+            echo "::error::Container runtime không chạy bằng non-root user (đang là: '$RUN_USER')"
+            exit 1
+          fi
+          docker run --rm \
+            --network none \
+            --security-opt no-new-privileges:true \
+            --cap-drop ALL \
+            --entrypoint python3 \
+            khongbosot:ci-runtime \
+            -c "import sqlite3, tkinter, pathlib; assert pathlib.Path('/app/chay.py').is_file(); assert not list(pathlib.Path('/app').rglob('*.db')), 'Ảnh Docker bị lọt tệp .db!'"
+          echo "OK: Ảnh Docker runtime hợp lệ, chạy bằng appuser, không chứa tệp .db."

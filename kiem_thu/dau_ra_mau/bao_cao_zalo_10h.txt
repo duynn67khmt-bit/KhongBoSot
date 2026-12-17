@@ -1,0 +1,15 @@
+[KHÔNG BỎ SÓT] báo cáo lúc 10:00 14/12 – đợt lũ từ 06:00 14/12
+Cần cứu: 2 | Chưa có tin: 36 | Kẹt, tạm an toàn: 1 | Đã giao đội: 1 | An toàn: 1 | Đã cứu: 0 | Tin chưa khớp hộ: 2
+ƯU TIÊN KIỂM TRA:
+1. N0003 (ngoài danh sách) (chưa rõ thôn) – Cần cứu – tin báo NGUY CẤP · chưa rõ vùng – SĐT 0129777001 – 0.5 giờ từ tin cuối
+2. H011 Dương Văn Lực (Số 7 hẻm 9 (Vĩnh Phước cũ), Tổ 7, Phường Bắc Nha Trang) – Cần cứu – trẻ nhỏ · vùng trũng – SĐT 0120000111 – 0.3 giờ từ tin cuối
+3. H029 Khúc Văn Lộc (Số 1 hẻm 10 (Vĩnh Trường cũ), Tổ 9, Phường Nam Nha Trang) – Chưa có tin – liệt/bệnh nặng · người già ở một mình · vùng trũng – SĐT 0120000129 – 4.0 giờ từ tin cuối
+4. H010 Ngô Thị Tư (Chân đồi Gò Sạn (Phước Đồng cũ), Tổ Gò Sạn, Phường Nam Nha Trang) – Chưa có tin – người già ở một mình · chân đồi (sạt lở) – SĐT 0120000110 – 4.0 giờ từ tin cuối
+5. H037 Cao Văn Bảy (Chòi canh bãi (Vĩnh Thạnh cũ), Tổ Bãi Dài, Phường Tây Nha Trang) – Chưa có tin – người già ở một mình · ven sông – SĐT 0120000137 – 4.0 giờ từ tin cuối
+6. H001 Nguyễn Văn Hùng (Số 12 đường Ven Sông (Vĩnh Ngọc cũ), Tổ Bến Cũ, Phường Tây Nha Trang) – Chưa có tin – trẻ nhỏ · người già · vùng trũng – SĐT 0120000101 – 4.0 giờ từ tin cuối
+7. H017 Châu Thị Bé (Lưng đồi (Phước Đồng cũ), Tổ Gò Sạn, Phường Nam Nha Trang) – Chưa có tin – người già ở một mình · chân đồi (sạt lở) – SĐT 0120000117 – 4.0 giờ từ tin cuối
+8. H038 Lục Thị Gấm (Cuối dốc (Phước Đồng cũ), Tổ Gò Sạn, Phường Nam Nha Trang) – Chưa có tin – liệt/bệnh nặng · người già · chân đồi (sạt lở) – SĐT 0120000138 – 4.0 giờ từ tin cuối
+9. H003 Lê Văn Phúc (Cạnh nhà văn hóa (Vĩnh Phương cũ), Tổ Đồng Cát, Phường Bắc Nha Trang) – Chưa có tin – liệt/bệnh nặng · người già · vùng trũng – SĐT 0120000103 – 4.0 giờ từ tin cuối
+10. H006 Võ Thị Hoa (Số 8 hẻm 2 (Phước Hòa cũ), Tổ 3, Phường Nha Trang) – Chưa có tin – liệt/bệnh nặng · người già · vùng trũng – SĐT 0120000106 – 4.0 giờ từ tin cuối
+… còn 30 hộ nữa cần kiểm tra: xem danh sách đầy đủ trong phần mềm.
+Cứu trợ: 0/41 hộ đã nhận đồ trong đợt lũ này. Hộ kẹt chưa nhận: H007

@@ -1,0 +1,72 @@
+#01 Cứu với!!! Nhà em ở tổ Bến Cũ, phường Tây Nha Trang, nước ngập tới mái rồi, có 2 cụ già và 1 em bé. SĐT 0120 000 101
+    sđt=0120000101 người=3 già=1 trẻ=1 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=8
+#02 cuu voi nha toi o to 5 phuong nha trang nuoc len toi mai, co 4 nguoi trong do 1 ba bau 8 thang. sdt 0120000102
+    sđt=0120000102 người=4 già=0 trẻ=0 bầu=1 liệt=0 một_mình=0 nguy_cấp=1 điểm=6
+#03 Nhờ mọi người share giúp: bố tôi bị tai biến nằm một chỗ, nhà ở tổ Đồng Cát, phường Bắc Nha Trang, nước đang lên nhanh. Liên hệ 0120.000.103 hoặc 0120.000.104
+    sđt=0120000103 0120000104 người=0 già=0 trẻ=0 bầu=0 liệt=1 một_mình=0 nguy_cấp=0 điểm=2
+#04 Khẩn cấp: tổ Bãi Dài (phường Tây Nha Trang) bị cô lập hoàn toàn, khoảng 10 người lớn và nhiều trẻ em, có người già yếu. SĐT +84 120 000 105
+    sđt=0120000105 người=10 già=1 trẻ=1 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=9
+#05 Nhà tôi 3 người, mẹ già 85 tuổi không đi lại được, nước đã vào nhà ngang đầu gối. Số 0120000106
+    sđt=0120000106 người=3 già=1 trẻ=0 bầu=0 liệt=1 một_mình=0 nguy_cấp=0 điểm=4
+#06 Có ai cứu giúp không, 2 vợ chồng già đang ở trên nóc nhà, hết pin rồi. 0120 000 107
+    sđt=0120000107 người=2 già=1 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=6
+#07 cho e hoi doi cuu ho phuong minh so may a, nha e o to 2 phuong tay nha trang nuoc chay xiet ko ra duoc, co be 3 tuoi. 0120000108
+    sđt=0120000108 người=0 già=0 trẻ=1 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=6
+#08 Gia đình tôi ở tổ 3 phường Nha Trang, nhà có 5 người trong đó 2 cháu nhỏ, nước tới cổ rồi, xin cứu gấp!!! sdt 0120-000-109
+    sđt=0120000109 người=5 già=0 trẻ=1 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=7
+#09 Em xin cứu trợ: bà ngoại em 90 tuổi sống một mình ở tổ Gò Sạn, phường Nam Nha Trang, từ tối qua không liên lạc được. Ai ở gần qua xem giúp em với. Số bà: 0120000110, số em: 0129 888 001
+    sđt=0120000110 0129888001 người=0 già=1 trẻ=0 bầu=0 liệt=0 một_mình=1 nguy_cấp=1 điểm=9
+#10 Ngập sâu khoảng 1m5, cả nhà đã lên gác, tạm thời an toàn, cần nước uống và đèn pin. 0120000111
+    sđt=0120000111 người=0 già=0 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=0 điểm=0
+#11 SOS!! Tổ Phú Lâm, phường Nam Nha Trang sạt lở đất, 3 nhà bị vùi, chưa liên lạc được với 7 người. Gọi 0129888002
+    sđt=0129888002 người=7 già=0 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=5
+#12 nha toi co 6 nhan khau, co 1 nguoi khuyet tat di xe lan, nuoc ngap mai roi, sdt 0120 000 112
+    sđt=0120000112 người=6 già=0 trẻ=0 bầu=0 liệt=1 một_mình=0 nguy_cấp=1 điểm=7
+#13 Mẹ em đang mang thai sắp sinh, nhà bị nước bao vây, cần xuồng gấp. ĐT: 0120000113
+    sđt=0120000113 người=0 già=0 trẻ=0 bầu=1 liệt=0 một_mình=0 nguy_cấp=1 điểm=6
+#14 Tôi có 2 con nhỏ, chồng đi làm xa chưa về, nước lên đến bậc thềm. 0120000114
+    sđt=0120000114 người=2 già=0 trẻ=1 bầu=0 liệt=0 một_mình=0 nguy_cấp=0 điểm=2
+#15 Ba mẹ tôi ở tổ Bến Cũ, ông 78 tuổi bà 75 tuổi, gọi không được từ chiều. sdt ba 0120000115
+    sđt=0120000115 người=0 già=1 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=6
+#16 Cứu hộ ơi, khu tái định cư tổ Bãi Dài nước ngập 2 mét, nhiều hộ có người già trẻ nhỏ, liên hệ tổ trưởng 0129 888 003
+    sđt=0129888003 người=0 già=1 trẻ=1 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=8
+#17 nuoc lu cuon troi xe may, con trai toi bi ket o cau tran Vinh Thanh, 0129888004
+    sđt=0129888004 người=0 già=0 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=4
+#18 Xin hỏi có đoàn nào phát mì gói ở phường Nam Nha Trang không ạ, nhà tôi 4 người đã an toàn
+    sđt=- người=4 già=0 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=0 điểm=0
+#19 Nhà bà Tư tổ 7 phường Bắc Nha Trang có bà cụ 92 tuổi bị liệt, nước đã lên giường, gọi giúp số 0120 000 119
+    sđt=0120000119 người=0 già=1 trẻ=0 bầu=0 liệt=1 một_mình=0 nguy_cấp=0 điểm=4
+#20 CỨU!!! 0120000120 TRE EM VA NGUOI GIA DANG O TREN MAI NHA
+    sđt=0120000120 người=0 già=1 trẻ=1 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=8
+#21 Tổ Đồng Cát (phường Bắc Nha Trang) mất điện mất sóng 2 ngày nay, bà con không ra được, có sản phụ mới sinh 5 ngày
+    sđt=- người=0 già=0 trẻ=1 bầu=1 liệt=0 một_mình=0 nguy_cấp=1 điểm=8
+#22 anh chị ơi nhà em ở gần cầu Bến Cũ, 3 người kẹt trên gác, nước vẫn dâng, có 1 người bị bệnh tim. sdt: 0129 888 005
+    sđt=0129888005 người=3 già=0 trẻ=0 bầu=0 liệt=1 một_mình=0 nguy_cấp=1 điểm=6
+#23 Hộ ông Sáu tổ Gò Sạn đã được đưa lên điểm sơ tán trường tiểu học, báo để đội khỏi tìm. 0120000123
+    sđt=0120000123 người=0 già=0 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=0 điểm=0
+#24 Nhờ đội cứu hộ: 0120000124 - nhà có ông 80t bị đột quỵ cần đi viện gấp, đường bị chia cắt
+    sđt=0120000124 người=0 già=1 trẻ=0 bầu=0 liệt=1 một_mình=0 nguy_cấp=1 điểm=8
+#25 Có 1 gia đình 4 người mắc kẹt ở khu vực đập tràn tổ Bãi Dài, liên hệ 0129888006
+    sđt=0129888006 người=4 già=0 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=4
+#26 toi o to ben cu, nha co 3 ng, 1 nguoi gia 70t, nuoc len nhanh lam, hien tai van on. 0120 000 126
+    sđt=0120000126 người=3 già=1 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=0 điểm=2
+#27 Báo an toàn: cả tổ Bãi Dài đã sơ tán hết lên UBND phường Tây Nha Trang, không còn ai trong nhà.
+    sđt=- người=0 già=0 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=0 điểm=0
+#28 Bé nhà em mới 8 tháng tuổi, sữa hết, nước ngập ngang ngực, ai có thuyền vào giúp với 0120000128
+    sđt=0120000128 người=0 già=0 trẻ=1 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=6
+#29 Gửi đội cứu hộ: ở tổ 9 phường Nam Nha Trang có 1 cụ ông khiếm thị sống một mình, nhờ kiểm tra giúp, sđt hàng xóm 0129 888 007
+    sđt=0129888007 người=1 già=1 trẻ=0 bầu=0 liệt=1 một_mình=1 nguy_cấp=0 điểm=7
+#30 Cuu voi, 0120000130, nuoc ngap qua dau nguoi lon, 5 nguoi dang bam tren cay
+    sđt=0120000130 người=5 già=0 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=5
+#31 Nhà có thai phụ 7 tháng và 2 bé sinh đôi 3 tuổi, nước vào nhà 50cm, chưa nguy hiểm, cần sữa. 0120000131
+    sđt=0120000131 người=2 già=0 trẻ=1 bầu=1 liệt=0 một_mình=0 nguy_cấp=0 điểm=4
+#32 Mình ở phường Tây Nha Trang, nhà ngập 2,5m, đã lên mái tôn, có 6 người, cần cứu ngay. 0129888008
+    sđt=0129888008 người=6 già=0 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=5
+#33 e o to go san, nha co ong ba noi deu tren 80 tuoi, nuoc dang len, dien thoai sap het pin. so 0120000133
+    sđt=0120000133 người=0 già=1 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=1 điểm=6
+#34 Hiện tại khu vực Vĩnh Trường cũ (phường Nam Nha Trang) nước đã rút, các hộ an toàn, cảm ơn mọi người.
+    sđt=- người=0 già=0 trẻ=0 bầu=0 liệt=0 một_mình=0 nguy_cấp=0 điểm=0
+#35 Cần hỗ trợ gấp cho 3 hộ ở chân đồi tổ Phú Lâm có nguy cơ sạt lở, tổng cộng 12 nhân khẩu, có 1 người chạy thận. LH: 0129.888.009
+    sđt=0129888009 người=12 già=0 trẻ=0 bầu=0 liệt=1 một_mình=0 nguy_cấp=1 điểm=7
+#36 Ae nao o gan to 4 phuong Nha Trang giup voi, nha co nguoi bi liet nuoc toi giuong roi 0120000136
+    sđt=0120000136 người=0 già=0 trẻ=0 bầu=0 liệt=1 một_mình=0 nguy_cấp=0 điểm=2

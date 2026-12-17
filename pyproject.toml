@@ -1,0 +1,37 @@
+# Tệp mô tả dự án theo chuẩn của Python (PEP 621), giống Cargo.toml của Rust.
+#
+# Kiểm tra ngay trong PowerShell, đứng ở thư mục KhongBoSot. Máy nào gõ "python" không chạy thì thay bằng "py".
+#
+#   python -m unittest -v                  bài kiểm thử, gồm cả kiểm tra đầu ra              (như cargo test)
+#   python -m kiem_thu.so_dau_ra           đầu ra của kịch bản cố định so với bản mẫu đã duyệt
+#   python -m kiem_thu.do_toc_do           đo tốc độ, xã giả lập 3.000 hộ, 750 tin           (như cargo bench)
+#   python quet_quy_tac.py                 quét quy tắc: không if/else, dict, set, JSON, API
+#   python cong_cu/thu_giao_dien_that.py   mở cửa sổ thật, bấm thử mọi chức năng rồi tự đóng
+#   python kiem_tra.py                     chạy tất cả, in ĐẠT/LỖI; chọn bước: python kiem_tra.py test bench
+#   python chay.py                         mở phần mềm
+#
+# Không cần "pip install": phần mềm chỉ dùng thư viện chuẩn của Python 3.8 trở lên.
+# Ai quen pytest thì gõ "pytest" cũng chạy đúng bộ kiểm thử này (cấu hình ở [tool.pytest.ini_options]).
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "khong-bo-sot"
+version = "1.1.0"
+description = "Phần mềm trực lũ cho xã/phường: theo dõi từng hộ, đưa hộ im lặng lên đầu danh sách, chạy không cần mạng."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.8"
+authors = [{ name = "Nguyễn Ngọc Duy" }]
+dependencies = []
+
+[tool.setuptools]
+packages = ["loi", "giao_dien"]
+py-modules = ["chay"]
+
+[tool.pytest.ini_options]
+testpaths = ["kiem_thu"]
+addopts = "-ra"
+filterwarnings = ["error"]

@@ -1,0 +1,39 @@
+services:
+  app:
+    build:
+      context: .
+      target: runtime
+    image: khongbosot:1.1.0
+    container_name: khongbosot-app
+    network_mode: "none"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - TZ=Asia/Ho_Chi_Minh
+      - PYTHONUTF8=1
+      - PYTHONIOENCODING=utf-8
+    volumes:
+      - ./du_lieu:/app/du_lieu:rw
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+    stdin_open: false
+    tty: false
+
+  test:
+    build:
+      context: .
+      target: test
+    image: khongbosot:1.1.0-test
+    profiles:
+      - test
+    network_mode: "none"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - PYTHONUTF8=1
+      - PYTHONIOENCODING=utf-8

@@ -1,0 +1,106 @@
+# Phát hành tự động (CD): đẩy một thẻ phiên bản dạng SemVer, ví dụ:
+#     git tag -a v1.1.0 -m "Release v1.1.0"
+#     git push --atomic origin main v1.1.0
+# GitHub chạy lại toàn bộ kiểm thử (3 HĐH, Docker, Audit bảo mật); chỉ khi đạt 100%
+# mới đóng gói KhongBoSot-v1.1.0.zip + tệp kiểm chứng SHA-256 và đăng lên Releases.
+name: Phát hành
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read            # đặc quyền tối thiểu ở cấp toàn workflow
+
+jobs:
+  kiem-thu:
+    uses: ./.github/workflows/kiem-thu.yml
+
+  dong-goi:
+    name: Đóng gói, kiểm chứng và phát hành
+    needs: kiem-thu
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write       # chỉ cấp quyền ghi Release riêng cho job này
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Kiểm tra định dạng tag và đối chiếu phiên bản trong pyproject.toml
+        run: |
+          python - <<'PY'
+          import os, re, sys, tomllib
+          from pathlib import Path
+
+          tag = os.environ["GITHUB_REF_NAME"]
+          if not re.fullmatch(r"v\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?", tag):
+              sys.exit(f"Tag không đúng chuẩn SemVer (vX.Y.Z): {tag}")
+
+          data = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+          pkg_ver = data.get("project", {}).get("version", "")
+          expected = tag.lstrip("v")
+          if pkg_ver != expected:
+              sys.exit(
+                  f"Lệch phiên bản! Tag đang là '{tag}' nhưng pyproject.toml ghi version = '{pkg_ver}'."
+              )
+          print(f"OK: Tag {tag} khớp với pyproject.toml (version={pkg_ver}).")
+          PY
+
+      - name: Đóng gói mã nguồn (bỏ các tệp chỉ dành cho GitHub, xem .gitattributes)
+        run: |
+          set -euo pipefail
+          ARCHIVE="KhongBoSot-${GITHUB_REF_NAME}.zip"
+          git archive --format=zip --prefix="KhongBoSot/" -o "$ARCHIVE" HEAD
+          sha256sum "$ARCHIVE" > "${ARCHIVE}.sha256"
+          cat "${ARCHIVE}.sha256"
+
+      - name: Audit nội dung gói ZIP trước khi công bố
+        run: |
+          python - <<'PY'
+          import os, sys, zipfile
+
+          archive = f"KhongBoSot-{os.environ['GITHUB_REF_NAME']}.zip"
+          with zipfile.ZipFile(archive, "r") as zf:
+              names = zf.namelist()
+
+          forbidden = [n for n in names if n.endswith((".db", ".sqlite", ".sqlite3", ".env")) or "/du_lieu/" in n]
+          if forbidden:
+              sys.exit(f"Gói ZIP chứa tệp bị cấm: {forbidden}")
+
+          required = [
+              "KhongBoSot/chay.py",
+              "KhongBoSot/README.md",
+              "KhongBoSot/LICENSE",
+              "KhongBoSot/SECURITY.md",
+          ]
+          missing = [r for r in required if r not in names]
+          if missing:
+              sys.exit(f"Gói ZIP thiếu tệp bắt buộc (kiểm tra .gitattributes): {missing}")
+
+          print(f"OK: Đã kiểm tra {len(names)} mục trong {archive}, không có tệp nhạy cảm.")
+          PY
+
+      - name: Đăng bản phát hành kèm SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ARCHIVE="KhongBoSot-${GITHUB_REF_NAME}.zip"
+          CHECKSUM="${ARCHIVE}.sha256"
+          NOTES_FILE="RELEASE_NOTES_${GITHUB_REF_NAME}.md"
+
+          if [ -f "$NOTES_FILE" ]; then
+            gh release create "$GITHUB_REF_NAME" "$ARCHIVE" "$CHECKSUM" \
+              --title "Không Bỏ Sót ${GITHUB_REF_NAME}" \
+              --notes-file "$NOTES_FILE"
+          else
+            gh release create "$GITHUB_REF_NAME" "$ARCHIVE" "$CHECKSUM" \
+              --title "Không Bỏ Sót ${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi
