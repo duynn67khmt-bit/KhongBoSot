@@ -86,7 +86,7 @@ jobs:
           print(f"OK: Đã kiểm tra {len(names)} mục trong {archive}, không có tệp nhạy cảm.")
           PY
 
-      - name: Đăng bản phát hành kèm SHA-256
+      - name: Đăng hoặc cập nhật bản phát hành kèm SHA-256
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -95,7 +95,10 @@ jobs:
           CHECKSUM="${ARCHIVE}.sha256"
           NOTES_FILE="RELEASE_NOTES_${GITHUB_REF_NAME}.md"
 
-          if [ -f "$NOTES_FILE" ]; then
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release ${GITHUB_REF_NAME} đã tồn tại — cập nhật đè tệp ZIP và SHA-256."
+            gh release upload "$GITHUB_REF_NAME" "$ARCHIVE" "$CHECKSUM" --clobber
+          elif [ -f "$NOTES_FILE" ]; then
             gh release create "$GITHUB_REF_NAME" "$ARCHIVE" "$CHECKSUM" \
               --title "Không Bỏ Sót ${GITHUB_REF_NAME}" \
               --notes-file "$NOTES_FILE"
