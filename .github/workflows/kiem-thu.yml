@@ -145,20 +145,54 @@ jobs:
   docker-test:
     name: Kiểm thử Docker (offline & non-root)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
 
       - name: Build Docker stage test (headless Xvfb)
         run: docker build --target test -t khongbosot:ci-test .
 
-      - name: Chạy trọn bộ kiem_tra.py trong container cô lập mạng 100%
+      - name: Kiểm thử lõi, đầu ra, tốc độ và quy tắc (không cần Xvfb)
         run: |
-          docker run --rm \
+          timeout 90 docker run --rm \
+            --init \
             --network none \
             --security-opt no-new-privileges:true \
             --cap-drop ALL \
-            khongbosot:ci-test
+            --entrypoint python3 \
+            khongbosot:ci-test \
+            -u kiem_tra.py test dau_ra bench quy_tac
+
+      - name: Kiểm thử giao diện thật (Xvfb trực tiếp, giới hạn 60s)
+        run: |
+          timeout 90 docker run --rm \
+            --init \
+            --network none \
+            --security-opt no-new-privileges:true \
+            --cap-drop ALL \
+            --entrypoint sh \
+            khongbosot:ci-test \
+            -c '
+              set -e
+              Xvfb :99 -screen 0 1366x768x24 -nolisten tcp >/tmp/xvfb.log 2>&1 &
+              XVFB_PID=$!
+              trap "kill $XVFB_PID 2>/dev/null || true" EXIT
+              sleep 1
+              if ! kill -0 "$XVFB_PID" 2>/dev/null; then
+                echo "=== Xvfb không khởi động được ==="
+                cat /tmp/xvfb.log
+                exit 1
+              fi
+              set +e
+              DISPLAY=:99 timeout -k 5 60 python3 -u kiem_tra.py giao_dien
+              CODE=$?
+              set -e
+              if [ "$CODE" -ne 0 ]; then
+                echo "=== Thoát với mã $CODE — Xvfb log ==="
+                cat /tmp/xvfb.log
+              fi
+              exit "$CODE"
+            '
 
       - name: Build & Audit Docker stage runtime (non-root, không lộ .db)
         run: |
@@ -169,7 +203,8 @@ jobs:
             echo "::error::Container runtime không chạy bằng non-root user (đang là: '$RUN_USER')"
             exit 1
           fi
-          docker run --rm \
+          timeout 60 docker run --rm \
+            --init \
             --network none \
             --security-opt no-new-privileges:true \
             --cap-drop ALL \
