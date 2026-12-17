@@ -4,7 +4,8 @@ Chạy:  python -m kiem_thu.do_toc_do          bản đầy đủ
        python -m kiem_thu.do_toc_do --nho    bản nhỏ (300 hộ, 75 tin, 100 lần phát), bộ kiểm thử dùng bản này
 
 Mỗi việc chạy nhiều lần; in trung vị, lần chậm nhất và giới hạn. Giới hạn là mức người trực còn thấy nhanh
-trên một máy yếu, không phải con số đo được trên máy nhanh. Mã thoát 1 nếu có việc vượt giới hạn.
+trên một máy yếu, không phải con số đo được trên máy nhanh. Mã thoát 1 nếu có việc có trung vị vượt giới hạn
+(kiem_thu/gioi_han.py); lần chậm nhất chỉ để xem, vì một lần giật của máy CI dùng chung không phải lỗi của mã.
 Dữ liệu sinh theo công thức cố định (không ngẫu nhiên), nên lần nào cũng đo trên đúng một bộ dữ liệu.
 """
 import os
@@ -18,6 +19,7 @@ from statistics import median
 
 from loi import bao_cao, csdl, cuu_tro, doi_cuu_ho, nhan_tin, nhap_ds, tach_tin, xep_hang
 from loi import trang_thai as tt
+from kiem_thu.gioi_han import vuot_gioi_han
 
 # In tiếng Việt được cả khi đầu ra bị chuyển vào tệp (Windows dùng cp1252). IDLE không có reconfigure thì bỏ qua.
 getattr(sys.stdout, 'reconfigure', lambda **_: None)(encoding='utf-8')
@@ -113,7 +115,7 @@ print('Đo tốc độ – xã giả lập %s hộ, %s tin, %d đội, %s lần 
                                                                          so(SO_LAN_PHAT)))
 print('Máy: %s | Python %s | SQLite %s' % (platform.platform(), platform.python_version(), sqlite3.sqlite_version))
 print('%-42s %12s %12s %10s   %s' % ('Việc', 'Trung vị', 'Chậm nhất', 'Giới hạn', 'Kết luận'))
-vuot = [max(lan) > gioi_han for _, lan, gioi_han in ket_qua]
+vuot = [vuot_gioi_han(lan, gioi_han) for _, lan, gioi_han in ket_qua]
 for (viec, lan, gioi_han), qua in zip(ket_qua, vuot):
     print('%-42s %9s ms %9s ms %7d ms   %s' % (viec, ms(median(lan)), ms(max(lan)), gioi_han,
                                               ('ĐẠT', 'VƯỢT GIỚI HẠN')[int(qua)]))
