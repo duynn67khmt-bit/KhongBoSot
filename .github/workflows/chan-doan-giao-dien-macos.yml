@@ -1,0 +1,60 @@
+# Công cụ chẩn đoán, chạy tay: Actions → Chẩn đoán giao diện macOS → Run workflow.
+# Chạy lặp bộ thử giao diện thật trên macOS để bắt lại lỗi chập chờn (từng thấy ~1 lần/8: tiến trình chết
+# giữa test_mot_buoi_truc_lu, không traceback). Mỗi lần chạy bật faulthandler và in mã thoát/tín hiệu;
+# cuối cùng in báo cáo sập của macOS (nếu có) để thấy chỗ chết nằm ở Python hay ở Tk/Cocoa.
+name: Chẩn đoán giao diện macOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      so_lan:
+        description: Số lần chạy lặp bộ thử giao diện
+        default: '40'
+        type: string
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  chay-lap:
+    name: Chạy lặp giao diện thật · macos-latest · Python 3.13
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      PYTHONFAULTHANDLER: '1'
+      SO_LAN: ${{ inputs.so_lan }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Chạy lặp bộ thử giao diện thật
+        run: |
+          set -uo pipefail
+          python -c "import tkinter, platform; print('Tk:', tkinter.TkVersion, '|', platform.platform())"
+          HONG=0
+          for i in $(seq 1 "$SO_LAN"); do
+            python -W error -X faulthandler cong_cu/thu_giao_dien_that.py > "lan_$i.log" 2>&1
+            MA=$?
+            [ "$MA" -eq 0 ] || { HONG=$((HONG + 1)); echo "::group::LỖI lần $i, mã thoát $MA"; cat "lan_$i.log"; echo "::endgroup::"; }
+            [ "$MA" -ne 0 ] || echo "lần $i: đạt"
+          done
+          echo "TỔNG KẾT: hỏng $HONG/$SO_LAN lần"
+          [ "$HONG" -eq 0 ]
+
+      - name: In báo cáo sập của macOS (nếu có)
+        if: always()
+        run: |
+          D="$HOME/Library/Logs/DiagnosticReports"
+          ls -la "$D" 2>/dev/null || echo "Không có thư mục báo cáo sập"
+          for f in "$D"/*ython*; do
+            [ -f "$f" ] || continue
+            echo "::group::$f"; head -c 60000 "$f"; echo; echo "::endgroup::"
+          done

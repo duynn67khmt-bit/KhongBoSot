@@ -19,6 +19,10 @@ from itertools import compress
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent
+sys.path.insert(0, str(GOC))
+
+from cong_cu.ly_do_thoat import ly_do  # noqa: E402  (cần sys.path ở trên)
+
 BUOC = (('test', 'Bài kiểm thử tự động (gồm kiểm tra đầu ra)', ('-m', 'unittest', 'discover', '-s', 'kiem_thu', '-t', '.')),
         ('dau_ra', 'Đầu ra khớp bản mẫu đã duyệt', ('-m', 'kiem_thu.so_dau_ra')),
         ('bench', 'Tốc độ với xã giả lập 3.000 hộ, 750 tin, 1.000 lần phát cứu trợ', ('-m', 'kiem_thu.do_toc_do')),
@@ -48,9 +52,12 @@ duoc_chon = list(compress(BUOC, (b[0] in chon for b in BUOC)))
 ma_thoat = []
 for _, ten, tham_so in duoc_chon:
     print('\n===== %s =====' % ten, flush=True)
-    ma_thoat.append(subprocess.run((sys.executable, '-W', 'error') + tham_so, cwd=str(GOC)).returncode)
+    ma_thoat.append(subprocess.run((sys.executable, '-W', 'error', '-X', 'faulthandler') + tham_so,
+                                   cwd=str(GOC)).returncode)
 
 print('\n===== KẾT QUẢ =====')
 for (_, ten, _), ma in zip(duoc_chon, ma_thoat):
     print('  %s  %s' % (KET_LUAN[int(ma == 0)], ten))
+    for dong in compress(('       -> %s' % ly_do(ma),), (ma != 0,)):
+        print(dong)
 sys.exit(int(any(ma_thoat)))
