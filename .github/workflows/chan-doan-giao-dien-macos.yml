@@ -1,15 +1,18 @@
 # Công cụ chẩn đoán, chạy tay: Actions → Chẩn đoán giao diện macOS → Run workflow.
-# Chạy lặp bộ thử giao diện thật trên macOS để bắt lại lỗi chập chờn (từng thấy ~1 lần/8: tiến trình chết
-# giữa test_mot_buoi_truc_lu, không traceback). Mỗi lần chạy bật faulthandler và in mã thoát/tín hiệu;
-# cuối cùng in báo cáo sập của macOS (nếu có) để thấy chỗ chết nằm ở Python hay ở Tk/Cocoa.
+# Bài thử giao diện thật trên macOS từng chết bằng SIGSEGV trong tkinter update() ở vòng lặp tab cuối của
+# test_mot_buoi_truc_lu (cong_cu/thu_giao_dien_that.py). Workflow này chạy lặp để đo tần suất và thu bằng chứng:
+#   A. chạy chuẩn N lần, in log faulthandler của từng lần chết, in phiên bản Tk;
+#   B. bản sao in tab đang chọn, để biết tab nào đang vẽ khi sập;
+#   C. bản sao đổi update() thành update_idletasks() ở vòng lặp cuối, để biết sập ở xử lý sự kiện hay ở vẽ;
+#   D. chạy dưới lldb để lấy stack native của Tk (nếu lldb gỡ lỗi được Python này).
 name: Chẩn đoán giao diện macOS
 
 on:
   workflow_dispatch:
     inputs:
       so_lan:
-        description: Số lần chạy lặp bộ thử giao diện
-        default: '40'
+        description: Số lần chạy lặp bộ thử giao diện (phần A)
+        default: '30'
         type: string
 
 permissions:
@@ -23,7 +26,7 @@ jobs:
   chay-lap:
     name: Chạy lặp giao diện thật · macos-latest · Python 3.13
     runs-on: macos-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
@@ -35,26 +38,92 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Chạy lặp bộ thử giao diện thật
+      - name: A. Chạy chuẩn lặp lại, in phiên bản Tk và log của từng lần chết
         run: |
-          set -uo pipefail
-          python -c "import tkinter, platform; print('Tk:', tkinter.TkVersion, '|', platform.platform())"
+          set +e
+          python - <<'PY'
+          import tkinter
+          r = tkinter.Tk()
+          print('Tk patchlevel:', r.tk.call('info', 'patchlevel'), '| windowingsystem:', r.tk.call('tk', 'windowingsystem'))
+          r.destroy()
+          PY
           HONG=0
           for i in $(seq 1 "$SO_LAN"); do
-            python -W error -X faulthandler cong_cu/thu_giao_dien_that.py > "lan_$i.log" 2>&1
+            python -W error -X faulthandler cong_cu/thu_giao_dien_that.py > "a_$i.log" 2>&1
             MA=$?
-            [ "$MA" -eq 0 ] || { HONG=$((HONG + 1)); echo "::group::LỖI lần $i, mã thoát $MA"; cat "lan_$i.log"; echo "::endgroup::"; }
             [ "$MA" -ne 0 ] || echo "lần $i: đạt"
+            [ "$MA" -eq 0 ] || { HONG=$((HONG + 1)); echo "::group::LỖI lần $i, mã thoát $MA"; cat "a_$i.log"; echo "::endgroup::"; }
           done
-          echo "TỔNG KẾT: hỏng $HONG/$SO_LAN lần"
-          [ "$HONG" -eq 0 ]
+          echo "TỔNG KẾT A: hỏng $HONG/$SO_LAN lần"
+          echo "$HONG" > hong_a.txt
 
-      - name: In báo cáo sập của macOS (nếu có)
+      - name: Dựng hai bản sao của bài thử (cho phần B và phần C)
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          s = Path('cong_cu/thu_giao_dien_that.py').read_text(encoding='utf-8')
+          cu = "        for i in range(len(ud.so_tay.tabs())):\n            ud.so_tay.select(i)\n            ud.goc.update()\n"
+          assert s.count(cu) == 1, 'không thấy vòng lặp cuối'
+          b = ("        for i in range(len(ud.so_tay.tabs())):\n"
+               "            print('CHON tab', i, ud.so_tay.tab(i, 'text'), flush=True)\n"
+               "            ud.so_tay.select(i)\n"
+               "            print('DA CHON tab', i, flush=True)\n"
+               "            ud.goc.update()\n"
+               "            print('DA UPDATE tab', i, flush=True)\n")
+          c = "        for i in range(len(ud.so_tay.tabs())):\n            ud.so_tay.select(i)\n            ud.goc.update_idletasks()\n"
+          Path('cong_cu/thu_dbg_b.py').write_text(s.replace(cu, b), encoding='utf-8')
+          Path('cong_cu/thu_dbg_c.py').write_text(s.replace(cu, c), encoding='utf-8')
+          print('Đã dựng cong_cu/thu_dbg_b.py và cong_cu/thu_dbg_c.py')
+          PY
+
+      - name: B. Bản in tab đang chọn (20 lần), in đuôi log của các lần chết
+        run: |
+          set +e
+          HONG=0
+          for i in $(seq 1 20); do
+            python -W error -X faulthandler cong_cu/thu_dbg_b.py > "b_$i.log" 2>&1
+            MA=$?
+            [ "$MA" -eq 0 ] || { HONG=$((HONG + 1)); echo "::group::B lần $i chết, mã $MA (30 dòng cuối)"; grep -E "CHON|DA CHON|DA UPDATE|Fatal|File .*(tkinter|thu_dbg)" "b_$i.log" | tail -30; echo "::endgroup::"; }
+          done
+          echo "TỔNG KẾT B: hỏng $HONG/20 lần"
+
+      - name: C. Bản update_idletasks ở vòng lặp cuối (20 lần)
+        run: |
+          set +e
+          HONG=0
+          for i in $(seq 1 20); do
+            python -W error -X faulthandler cong_cu/thu_dbg_c.py > "c_$i.log" 2>&1
+            MA=$?
+            [ "$MA" -eq 0 ] || { HONG=$((HONG + 1)); echo "::group::C lần $i chết, mã $MA"; grep -E "Fatal|File .*(tkinter|thu_dbg)" "c_$i.log" | tail -12; echo "::endgroup::"; }
+          done
+          echo "TỔNG KẾT C: hỏng $HONG/20 lần"
+
+      - name: D. Chạy dưới lldb để lấy stack native (tối đa 25 lần, dừng ở lần chết đầu tiên)
+        run: |
+          set +e
+          command -v lldb || { echo "Không có lldb"; exit 0; }
+          lldb --version
+          PY="$(python -c 'import sys; print(sys.executable)')"
+          echo "python: $PY"
+          for i in $(seq 1 25); do
+            timeout 180 lldb --batch -o run -o 'bt 40' -o 'thread backtrace all' -- "$PY" -W error cong_cu/thu_giao_dien_that.py > "d_$i.log" 2>&1
+            echo "lldb lần $i: $(grep -cE 'EXC_BAD_ACCESS|stop reason' "d_$i.log") dấu hiệu dừng"
+            grep -qE 'EXC_BAD_ACCESS|stop reason = ' "d_$i.log" && { echo "::group::lldb lần $i (stack native)"; grep -v '^test_' "d_$i.log" | tail -120; echo "::endgroup::"; break; }
+            [ "$i" -ne 1 ] || { echo "::group::lldb lần 1 (để biết lldb có gỡ lỗi được không)"; tail -30 "d_$i.log"; echo "::endgroup::"; }
+          done
+
+      - name: Báo cáo sập của macOS (nếu có)
         if: always()
         run: |
-          D="$HOME/Library/Logs/DiagnosticReports"
-          ls -la "$D" 2>/dev/null || echo "Không có thư mục báo cáo sập"
-          for f in "$D"/*ython*; do
-            [ -f "$f" ] || continue
-            echo "::group::$f"; head -c 60000 "$f"; echo; echo "::endgroup::"
+          for D in "$HOME/Library/Logs/DiagnosticReports" /Library/Logs/DiagnosticReports; do
+            echo "== $D"; ls -la "$D" 2>/dev/null || echo "không có"
+            for f in "$D"/*ython*; do
+              [ -f "$f" ] || continue
+              echo "::group::$f"; head -c 60000 "$f"; echo; echo "::endgroup::"
+            done
           done
+
+      - name: Kết luận của phần A
+        run: |
+          echo "Phần A hỏng $(cat hong_a.txt)/$SO_LAN lần"
+          [ "$(cat hong_a.txt)" -eq 0 ]
