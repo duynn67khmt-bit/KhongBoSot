@@ -4,6 +4,19 @@ All notable changes to **Không Bỏ Sót** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **Flaky speed benchmark gate:** `kiem_thu/do_toc_do.py` now gates on the median of the repeated runs instead of the slowest run, so a single scheduling outlier on a shared CI runner no longer fails the build (`kiem_thu/gioi_han.py`).
+- **Intermittent macOS crash in the real-GUI test:** `cong_cu/thu_giao_dien_that.py` kept building and destroying one Tk root window per test inside a single process. Tk on macOS remembers only the interpreter of the first root window (`_eventInterp`) and never clears it, so after that window was destroyed the macOS menu scan could call into a deleted interpreter (SIGSEGV, or SIGABRT with `called Tcl_FindHashEntry on deleted table`). The test script now keeps one hidden root window alive for the whole run. The shipped application opens a single root window and was not affected. The crash could not be reproduced deterministically; the cause rests on the macOS crash reports and the Tk 8.6.18 source.
+
+### Changed
+- `kiem_tra.py` runs each check with `-X faulthandler` and prints why a failing step ended (for example `bị SIGSEGV giết (mã -11)`).
+
+### Added
+- `.github/workflows/tu-chay-lai.yml`: re-runs jobs that GitHub cancelled before any step ran because no macOS runner was available; real failures are never re-run.
+- `.github/workflows/chan-doan-giao-dien-macos.yml`: manual workflow that loops the real-GUI test on macOS to measure crash frequency.
+
 ## [1.1.0] - 2026-12-17
 
 ### Added
