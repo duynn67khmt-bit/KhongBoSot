@@ -11,7 +11,7 @@ on:
     inputs:
       so_lan:
         description: Số vòng lặp (mỗi vòng chạy bản đối chứng và bản hiện tại, mỗi bản khoảng 2 giây)
-        default: '150'
+        default: '60'
         type: string
       ban_doi_chung:
         description: Mã commit chứa bản cũ của cong_cu/thu_giao_dien_that.py (đối chứng)
@@ -54,6 +54,57 @@ jobs:
           r.destroy()
           PY
 
+      - name: Tái hiện xác định, không chờ sự cố ngẫu nhiên (bắt macOS quét menu ngay sau khi hủy cửa sổ gốc đầu tiên)
+        run: |
+          set +e
+          cat > tai_hien.py <<'PY'
+          # Kịch bản: cu = dựng rồi hủy cửa sổ gốc thứ nhất, dựng cửa sổ thứ hai, rồi bắt macOS quét menu;
+          #           moi = như cu nhưng giữ sẵn một cửa sổ gốc ẩn từ đầu (cách bản sửa làm);
+          #           mot = chỉ một cửa sổ gốc, không hủy (đối chứng: trình thông dịch còn sống).
+          import ctypes, sys, tkinter
+          kieu, cach = sys.argv[1], sys.argv[2]
+          objc = ctypes.CDLL('/usr/lib/libobjc.A.dylib')
+          objc.objc_getClass.restype = ctypes.c_void_p
+          objc.objc_getClass.argtypes = [ctypes.c_char_p]
+          objc.sel_registerName.restype = ctypes.c_void_p
+          objc.sel_registerName.argtypes = [ctypes.c_char_p]
+          objc.objc_msgSend.restype = ctypes.c_void_p
+          objc.objc_msgSend.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+          def gui(doi_tuong, ten):
+              return objc.objc_msgSend(doi_tuong, objc.sel_registerName(ten))
+          def dung():
+              g = tkinter.Tk()
+              g.configure(menu=tkinter.Menu(g))
+              g.update()
+              return g
+          if kieu == 'moi':
+              giu = tkinter.Tk()
+              giu.withdraw()
+          g1 = dung()
+          if kieu != 'mot':
+              g1.destroy()
+              g2 = dung()
+          app = gui(objc.objc_getClass(b'NSApplication'), b'sharedApplication')
+          menu = gui(app, b'mainMenu')
+          print('mainMenu =', hex(menu or 0), flush=True)
+          gui(menu, cach.encode())
+          print('XONG: macOS quét menu mà không sập', flush=True)
+          PY
+          for to in "cu update" "cu _enableItems" "moi update" "moi _enableItems" "mot update" "mot _enableItems"; do
+            set -- $to
+            hong=0
+            for i in 1 2 3 4 5; do
+              python -X faulthandler tai_hien.py "$1" "$2" > "th_$1_$2_$i.log" 2>&1
+              ma=$?
+              [ "$ma" -ne 0 ] && hong=$((hong+1))
+              [ "$ma" -ne 0 ] && [ "$i" -le 2 ] && { echo "::group::kịch bản $1 / $2, lần $i, mã thoát $ma"; head -25 "th_$1_$2_$i.log"; echo "::endgroup::"; }
+            done
+            echo "kịch bản $1 / $2: chết $hong/5 lần"
+            echo "$1 $2 $hong" >> tai_hien.txt
+          done
+          echo "--- mainMenu (đã khác 0x0 thì lần quét mới có ý nghĩa):"
+          grep -h "mainMenu" th_*_1.log | sort | uniq -c
+
       - name: Dựng bản đối chứng (bản cũ) từ commit ${{ inputs.ban_doi_chung }}
         run: git show "$BAN_DOI_CHUNG:cong_cu/thu_giao_dien_that.py" > cong_cu/thu_doi_chung.py
 
@@ -77,6 +128,9 @@ jobs:
       - name: Kết luận
         run: |
           cu=$(cat chet_cu.txt); moi=$(cat chet_moi.txt)
+          th_moi=$(awk '$1=="moi" {t+=$3} END {print t+0}' tai_hien.txt)
+          th_cu=$(awk '$1=="cu" {t+=$3} END {print t+0}' tai_hien.txt)
+          echo "Tái hiện xác định: bản đối chứng (cu) chết $th_cu/10, có cửa sổ gốc ẩn (moi) chết $th_moi/10"
           {
             echo "### Đo lặp giao diện thật trên macOS"
             echo ""
@@ -86,4 +140,4 @@ jobs:
             echo "| Hiện tại | $SO_LAN | $moi |"
           } >> "$GITHUB_STEP_SUMMARY"
           echo "Đối chứng chết $cu/$SO_LAN, bản hiện tại chết $moi/$SO_LAN"
-          test "$moi" -eq 0
+          test "$moi" -eq 0 && test "$th_moi" -eq 0
