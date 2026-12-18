@@ -1,0 +1,36 @@
+# Tự chạy lại job khi GitHub không cấp được runner (thường là macOS arm64 hết công suất).
+# Job không có runner bị GitHub hủy sau ~15 phút: kết luận "cancelled" và không có bước nào chạy.
+# Workflow này chỉ chạy lại các job đó; lỗi mã thật (kết luận "failure") thì KHÔNG chạy lại.
+# Run bị hủy do concurrency (kết luận "cancelled" ở cấp run) cũng không chạy lại, tránh hủy qua lại.
+name: Tự chạy lại khi thiếu runner
+
+on:
+  workflow_run:
+    workflows: ['Kiểm thử', 'Phát hành']
+    types: [completed]
+
+permissions:
+  actions: write            # chỉ để chạy lại job; không đọc hay chạy mã của nhánh
+  contents: read
+
+jobs:
+  chay-lai:
+    name: Chạy lại job chưa có runner (tối đa 5 lần)
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt < 6
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Chạy lại nếu MỌI job không xanh đều là job chưa từng chạy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          LAN: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          set -euo pipefail
+          KQ="$(gh run view "$RUN_ID" --repo "$GITHUB_REPOSITORY" --json jobs --jq '
+            [.jobs[] | select(.conclusion != "success" and .conclusion != "skipped")]
+            | length > 0 and all(.conclusion == "cancelled" and (.steps | length) == 0)')"
+          echo "Run $RUN_ID, lần chạy $LAN: mọi job không xanh đều chưa từng chạy? $KQ"
+          [ "$KQ" = "true" ] || { echo "Không chạy lại: có lỗi thật hoặc không có job nào cần chạy lại."; exit 0; }
+          gh run rerun "$RUN_ID" --repo "$GITHUB_REPOSITORY" --failed
+          echo "Đã yêu cầu chạy lại các job chưa có runner (lần chạy $((LAN + 1)))."

@@ -285,6 +285,7 @@ Verified results on Windows 11 (Python `3.14.3`, SQLite `3.50.4`): **10/10** ope
 Under `.github/workflows/`:
 - `kiem-thu.yml`: runs full core tests on Windows (Python `3.8–3.14`), Linux, and macOS (Python `3.10–3.14`); real GUI smoke tests across all 3 operating systems (Windows, Ubuntu Xvfb, macOS); AST rule & security audit (zero-dependency check, no leaked `.db`/`.env`, TOML & submission file checks); and offline non-root Docker image verification (`--network none`, `--cap-drop ALL`).
 - `phat-hanh.yml`: pushing a SemVer tag (e.g., `git tag -a v1.1.0 -m "Release v1.1.0" && git push --atomic origin main v1.1.0`) re-runs the entire CI pipeline, validates tag-to-`pyproject.toml` version parity, audits the archive, generates `KhongBoSot-v1.1.0.zip` plus `.sha256` checksum, and publishes the GitHub Release automatically.
+- `tu-chay-lai.yml`: when GitHub cannot provide a runner (typically macOS) and a job is cancelled before running any step, re-runs exactly those jobs, up to 5 times; real code failures are never re-run.
 
 ## Evaluation & Parsing Accuracy
 

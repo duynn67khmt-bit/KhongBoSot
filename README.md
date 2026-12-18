@@ -285,6 +285,7 @@ Kết quả đo kiểm chứng trên Windows 11 (Python `3.14.3`, SQLite `3.50.4
 Các workflow trong `.github/workflows/`:
 - `kiem-thu.yml`: tự chạy toàn bộ kiểm thử khi đẩy mã trên Windows (Python 3.8–3.14), Linux và macOS (Python 3.10–3.14); kiểm tra giao diện thật trên Windows và Linux; quét quy tắc mã nguồn.
 - `phat-hanh.yml`: khi đẩy thẻ phiên bản (ví dụ `git tag -a v1.1.0 -m "Release v1.1.0" && git push --atomic origin main v1.1.0`), hệ thống kiểm thử lại toàn bộ trước khi đóng gói `KhongBoSot-v1.1.0.zip` và đăng tại mục **Releases**.
+- `tu-chay-lai.yml`: khi GitHub không cấp được runner (thường là macOS) và job bị hủy mà chưa chạy bước nào, tự chạy lại đúng các job đó, tối đa 5 lần; lỗi mã thật thì không chạy lại.
 
 ## Evaluation & Parsing Accuracy
 
