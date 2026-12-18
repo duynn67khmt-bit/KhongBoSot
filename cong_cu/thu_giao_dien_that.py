@@ -30,6 +30,22 @@ TEP_DOI = str(GOC / 'du_lieu_mau' / 'doi_cuu_ho_mau.csv')
 BAY_GIO = '2026-12-15 10:00:00'
 
 
+def setUpModule():
+    """Giữ MỘT cửa sổ gốc ẩn sống suốt lượt chạy.
+
+    Trên macOS, Tk chỉ ghi nhớ trình thông dịch (interpreter) của cửa sổ gốc ĐẦU TIÊN trong tiến trình
+    (TKApplication._eventInterp, tkMacOSXInit.c) và không bao giờ cập nhật hay xóa khi cửa sổ đó bị hủy.
+    Mục menu "Preferences…" của macOS hỏi lại chính trình thông dịch ấy
+    (validateUserInterfaceItem → Tcl_FindCommand). Mỗi bài thử dựng rồi hủy một cửa sổ; từ bài thứ hai,
+    hễ macOS quét menu (NSMenu _simulateOpening) giữa lúc update() thì Tk đọc trình thông dịch đã chết
+    và sập SIGSEGV hoặc "called Tcl_FindHashEntry on deleted table" (SIGABRT). Cửa sổ ẩn này là cửa sổ gốc
+    đầu tiên nên trình thông dịch được nhớ không bao giờ chết trước khi tiến trình kết thúc.
+    Phần mềm thật chỉ dựng một cửa sổ gốc nên không gặp tình huống này."""
+    giu = tkinter.Tk()
+    giu.withdraw()
+    unittest.addModuleCleanup(giu.destroy)
+
+
 class ThuGiaoDienThat(unittest.TestCase):
     def setUp(self):
         self.cn = csdl.mo(':memory:', '2026-12-15 06:00:00')
