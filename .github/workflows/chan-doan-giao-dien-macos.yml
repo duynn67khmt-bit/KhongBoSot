@@ -89,13 +89,49 @@ jobs:
               gc.collect()
               gc.collect()      # Tkapp của cửa sổ thứ nhất bị giải phóng tại đây: trình thông dịch Tcl bị xóa
               g2 = dung()
-          app = gui(objc.objc_getClass(b'NSApplication'), b'sharedApplication')
+          def goi(kieu_tra, ten, *doi_so):
+              ham = ctypes.cast(objc.objc_msgSend, ctypes.CFUNCTYPE(kieu_tra, ctypes.c_void_p, ctypes.c_void_p,
+                                                                    *[ctypes.c_long if isinstance(d, int) else ctypes.c_void_p for d in doi_so]))
+              return ham
+          def chon(ten):
+              return objc.sel_registerName(ten)
+          def lop(ten):
+              return objc.objc_getClass(ten)
+          def so_muc(m):
+              return goi(ctypes.c_long, b'numberOfItems')(m, chon(b'numberOfItems'))
+          def muc_thu(m, i):
+              return goi(ctypes.c_void_p, b'itemAtIndex:', i)(m, chon(b'itemAtIndex:'), i)
+          def menu_con(mu):
+              return goi(ctypes.c_void_p, b'submenu')(mu, chon(b'submenu'))
+          def ten_hanh_dong(mu):
+              sel = goi(ctypes.c_void_p, b'action')(mu, chon(b'action'))
+              objc.sel_getName.restype = ctypes.c_char_p
+              objc.sel_getName.argtypes = [ctypes.c_void_p]
+              return (objc.sel_getName(sel) or b'').decode()
+          def tieu_de(mu):
+              chuoi = goi(ctypes.c_void_p, b'title')(mu, chon(b'title'))
+              return (goi(ctypes.c_char_p, b'UTF8String')(chuoi, chon(b'UTF8String')) or b'').decode()
+          def duyet(m, sau=0):
+              ra = []
+              for i in range(so_muc(m)):
+                  mu = muc_thu(m, i)
+                  ra.append((sau, tieu_de(mu), ten_hanh_dong(mu), mu))
+                  con = menu_con(mu)
+                  ra += duyet(con, sau + 1) if con else []
+              return ra
+          app = gui(lop(b'NSApplication'), b'sharedApplication')
           menu = gui(app, b'mainMenu')
           print('mainMenu =', hex(menu or 0), flush=True)
-          gui(menu, cach.encode())
-          print('XONG: macOS quét menu mà không sập', flush=True)
+          cac_muc = duyet(menu)
+          for sau, ten, hanh_dong, mu in cac_muc:
+              print('  ' * sau + 'mục %r hành động %r' % (ten, hanh_dong), flush=True)
+          pref = [mu for _, _, hd, mu in cac_muc if hd == 'preferences:']
+          print('Số mục có hành động preferences::', len(pref), flush=True)
+          hop_le = goi(ctypes.c_bool, b'validateUserInterfaceItem:', pref[0])(app, chon(b'validateUserInterfaceItem:'), pref[0])
+          print('validateUserInterfaceItem: trả về', hop_le, flush=True)
+          print('XONG: Tk kiểm tra mục Preferences mà không sập', flush=True)
           PY
-          for to in "cu update" "cu _enableItems" "moi update" "moi _enableItems" "mot update" "mot _enableItems"; do
+          for to in "cu truc_tiep" "moi truc_tiep" "mot truc_tiep"; do
             set -- $to
             hong=0
             for i in 1 2 3 4 5; do
@@ -107,8 +143,8 @@ jobs:
             echo "kịch bản $1 / $2: chết $hong/5 lần"
             echo "$1 $2 $hong" >> tai_hien.txt
           done
-          echo "--- mainMenu (đã khác 0x0 thì lần quét mới có ý nghĩa):"
-          grep -h "mainMenu" th_*_1.log | sort | uniq -c
+          echo "--- các mục menu mà Tk đã tạo (kịch bản mot, lần 1):"
+          head -60 th_mot_truc_tiep_1.log
 
       - name: Dựng bản đối chứng (bản cũ) từ commit ${{ inputs.ban_doi_chung }}
         run: git show "$BAN_DOI_CHUNG:cong_cu/thu_giao_dien_that.py" > cong_cu/thu_doi_chung.py
@@ -135,7 +171,7 @@ jobs:
           cu=$(cat chet_cu.txt); moi=$(cat chet_moi.txt)
           th_moi=$(awk '$1=="moi" {t+=$3} END {print t+0}' tai_hien.txt)
           th_cu=$(awk '$1=="cu" {t+=$3} END {print t+0}' tai_hien.txt)
-          echo "Tái hiện xác định: bản đối chứng (cu) chết $th_cu/10, có cửa sổ gốc ẩn (moi) chết $th_moi/10"
+          echo "Tái hiện xác định: bản đối chứng (cu) chết $th_cu/5, có cửa sổ gốc ẩn (moi) chết $th_moi/5"
           {
             echo "### Đo lặp giao diện thật trên macOS"
             echo ""
