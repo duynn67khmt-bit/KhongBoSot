@@ -11,7 +11,7 @@ on:
     inputs:
       so_lan:
         description: Số vòng lặp (mỗi vòng chạy bản đối chứng và bản hiện tại, mỗi bản khoảng 2 giây)
-        default: '60'
+        default: '5'
         type: string
       ban_doi_chung:
         description: Mã commit chứa bản cũ của cong_cu/thu_giao_dien_that.py (đối chứng)
@@ -61,7 +61,9 @@ jobs:
           # Kịch bản: cu = dựng rồi hủy cửa sổ gốc thứ nhất, dựng cửa sổ thứ hai, rồi bắt macOS quét menu;
           #           moi = như cu nhưng giữ sẵn một cửa sổ gốc ẩn từ đầu (cách bản sửa làm);
           #           mot = chỉ một cửa sổ gốc, không hủy (đối chứng: trình thông dịch còn sống).
-          import ctypes, sys, tkinter
+          # Tk.destroy() chỉ hủy cửa sổ; trình thông dịch Tcl chỉ bị xóa khi đối tượng Tk được thu gom rác
+          # (del + gc.collect). Chỉ khi đó con trỏ _eventInterp của Tk macOS mới thành con trỏ treo.
+          import ctypes, gc, sys, tkinter
           kieu, cach = sys.argv[1], sys.argv[2]
           objc = ctypes.CDLL('/usr/lib/libobjc.A.dylib')
           objc.objc_getClass.restype = ctypes.c_void_p
@@ -83,6 +85,9 @@ jobs:
           g1 = dung()
           if kieu != 'mot':
               g1.destroy()
+              del g1
+              gc.collect()
+              gc.collect()      # Tkapp của cửa sổ thứ nhất bị giải phóng tại đây: trình thông dịch Tcl bị xóa
               g2 = dung()
           app = gui(objc.objc_getClass(b'NSApplication'), b'sharedApplication')
           menu = gui(app, b'mainMenu')
