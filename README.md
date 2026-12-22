@@ -41,7 +41,7 @@ Bối cảnh thực tế tại Khánh Hòa:
 
 ## Key Features
 
-- Chạy **100% offline**, không cần Internet, không phụ thuộc thư viện ngoài (`requirements.txt` để trống có chủ ý).
+- Chạy **100% offline**, không cần Internet, không phụ thuộc thư viện ngoài .
 - Tách thông tin tất định (số điện thoại, số người, dấu hiệu dễ tổn thương và nguy cấp) từ tin nhắn tiếng Việt có dấu hoặc không dấu mà không dùng LLM hay gọi API.
 - Quản lý trạng thái hộ với cơ chế nhắc hỏi lại sau **1,5 giờ** (*Kẹt, tạm an toàn*, *Đã giao đội*) và **6 giờ** (*An toàn*).
 - Lọc theo vùng không dấu, khớp chính xác số tổ/thôn (`to 3` không lẫn `Tổ 30`), hỗ trợ tìm theo tên phường/xã cũ nếu ghi trong ô địa chỉ.
