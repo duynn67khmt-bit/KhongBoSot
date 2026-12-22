@@ -108,7 +108,7 @@ py chay.py
 
 Dữ liệu cục bộ được lưu tại `du_lieu/khong_bo_sot.db` (tự khởi tạo trong lần chạy đầu tiên).
 
-## Quick Start (5-Minute Demo)
+## Quick Start 
 
 Bố cục màn hình chính: bên trái là ô **Nhận tin mới**, ô **Tìm vùng** và **Danh sách ưu tiên**; bên phải là thông tin **hộ đang chọn** và ô chọn đội. Hàng thẻ màu phía trên thống kê số hộ theo từng trạng thái. Các tab gồm: **Danh sách ưu tiên**, **Tin chưa khớp**, **Cứu trợ**, **Đội cứu hộ**, **Nhật ký**. Các thao tác ít dùng nằm trong menu **Tệp**; xem nhanh hướng dẫn tại **Trợ giúp → Cách dùng**.
 
